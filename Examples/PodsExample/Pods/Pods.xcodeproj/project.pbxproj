@@ -7,33 +7,34 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		048A907213B6A883078C75E9A110A378 /* LogStreamerLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47E208C3492D59C8089D56DD459DB55C /* LogStreamerLogger.swift */; };
-		0906FFDEC776E771CB04B3B1BE0CFFC8 /* LogStreamerKit-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 2707771B38BA59522F9433180FDB5781 /* LogStreamerKit-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		0A7B8FBA61D8E9BEE2DD89AADFEA7851 /* LogStreamerNetworkInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C042F7E14C0891242404268FADF0E836 /* LogStreamerNetworkInspectorView.swift */; };
-		1FA329B944EE2CDCD6805F671F555654 /* LogStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E77DB5A9E07CC1411DCC1B2C0210A54 /* LogStreamer.swift */; };
-		2551DB5D2B1A141C94193A588DAA33D7 /* LogStreamerConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AFC3A0C3D9E49F08BC204F88F87ADF /* LogStreamerConfig.swift */; };
+		1363D98C06056E7FDD322872367B944A /* ConsentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 311B7DA966266A27967BBA59DB415D8B /* ConsentManager.swift */; };
+		27BCB18CF0B8A6131BA718D015FA131A /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24DFE9031A1B10AD3C9848C730D570A2 /* SessionStore.swift */; };
+		298DF07699EC47DB3E6CCACD7418E228 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6910EAFC30AFD1666AE8DAEADBC1AA6 /* Models.swift */; };
 		2AADCD7FBE9A55A36721F293628C45F0 /* Pods-PodsExample-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 39423DBDD646D40AA787D494A6DFB72A /* Pods-PodsExample-dummy.m */; };
-		30ADAB567F4FF553A4F33E608DF1BC49 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ECF4CA3AF5536D14B4E015504E7AEEC0 /* UIKit.framework */; };
-		408A9EFF4AA0A4C3BEB338B19794EC81 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88D20144994A18B10700EAB55A7BF8C /* Models.swift */; };
-		642EDDA4BD2C7647EE58F16D6EC8B86D /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F778FCB47530489724B0D65CCF41FE /* SessionStore.swift */; };
-		6CF0CBD73977EFC82667498409247FCD /* RedactionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164D26F631E9103CE6CCC61C52983810 /* RedactionEngine.swift */; };
-		759A0A2931E1FC330F59F2ECFDED9414 /* BatchBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DD96C7EEFD65218D300F08D948BBE32 /* BatchBuffer.swift */; };
-		788B2C2BA47B2813F796926697CB5697 /* LogStreamerKit-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 26242672BC8419BED1EDA1BD0E62FBCD /* LogStreamerKit-dummy.m */; };
-		8127B6B396736C174C2B707CD0F8FC14 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ABF1C1D4266127BF60ACC8D8DA30DC1 /* AppLogger.swift */; };
-		8EC11BE986A207B919CE7F8BCC3AD6F2 /* UploadClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0DB330E6450A9C0502FF96B7DCA427 /* UploadClient.swift */; };
+		32E041C40291DABA8B3A2C9C1DA3B1F9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8193349D819536E58C58A34C1B7DF545 /* Foundation.framework */; };
+		4A8804DEB3C3BA4A93F3AF34B17F9698 /* LogStreamerRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAD387C864B615B2F1DC8F469519B94D /* LogStreamerRuntime.swift */; };
+		4A8A516F137EF48B67E0017555C2CAE6 /* NetworkInspectorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DAE78111724824FE05974D6D28EF802 /* NetworkInspectorStore.swift */; };
+		4FD7160035CD016F82A1487D3BA47047 /* PushPayloadParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E555CAFC5D9250ED98E19F717582AB95 /* PushPayloadParser.swift */; };
+		51183B251600B55B0E02DFABEF78EA94 /* LogStreamerKit-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 03E3639C1942595DF0CD8B689E2EE963 /* LogStreamerKit-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		68D32A13E6158C42E55E37CC95CB825B /* ISO8601DateFormatter+Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08DC16302C9B9DCC355EC46E43FD7B0 /* ISO8601DateFormatter+Shared.swift */; };
+		6C1A924EAE472E6E31E68497AEC60FB4 /* RedactionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 708AF013B9736D8BF1228010CC743D45 /* RedactionEngine.swift */; };
+		77992ED89903E092C0FECA94B184460A /* LogStreamerNetworkInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628A63B950DC2EC4E4C24E7E2E2B0188 /* LogStreamerNetworkInspectorView.swift */; };
+		8982B3D6DED20DE02690E51F00CB1B92 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ECF4CA3AF5536D14B4E015504E7AEEC0 /* UIKit.framework */; };
 		8FDE5D8B60C9700B82EED1922963A55E /* Pods-PodsExample-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 237457ED5AE3BFAA755E5E37BCC13119 /* Pods-PodsExample-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		920AD40A11B6D90D683993C42A8B01DF /* ConsentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067D6D2BD089991B19144DAC20EFA613 /* ConsentManager.swift */; };
-		A4F899CF6E7903045E2A92BB1C6E35E8 /* NetworkInspectorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E180447F3962C7897DD71BB6A216231B /* NetworkInspectorStore.swift */; };
-		BB5621D392ABF286981CEAD45BB22AC4 /* PushPayloadParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF96BAAF455A31E19E3C0EBABD93A033 /* PushPayloadParser.swift */; };
+		912F9EEA68F194FCF2AD08D09D6723D9 /* LogStreamerLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7495804532F27104366F16537847A248 /* LogStreamerLogger.swift */; };
+		9BEE6905CB4809CC6060A2E4071B691D /* LogStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8393BC572AF97EF63E98F810E54E5122 /* LogStreamer.swift */; };
+		A8DACF0C1E74971DE8CF67935B14ECF3 /* LogStreamerSessionOverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCD02FEA391CEEC71D44F56436CC9FA /* LogStreamerSessionOverlayManager.swift */; };
+		B3CF968C1CB9F559653639087B94871E /* LogStreamerConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B769F3E45A6CE5AD108781A4AA50C600 /* LogStreamerConfig.swift */; };
 		BF8CF5A97074023C9BB4CAC952D43906 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8193349D819536E58C58A34C1B7DF545 /* Foundation.framework */; };
-		C2495A5D88AB47C114F0F93B65E0B8A0 /* InstrumentedURLSessionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFE7555EE9BACA4EB151C2AE2624A43 /* InstrumentedURLSessionFactory.swift */; };
-		D0C8373BFDE1AEF9DB99891F047E4C39 /* ISO8601DateFormatter+Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9AE78E77EB45FBB07DB5A724AADBABE /* ISO8601DateFormatter+Shared.swift */; };
-		F0FF299662DF500A5B4AEAA798EEFE58 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8193349D819536E58C58A34C1B7DF545 /* Foundation.framework */; };
-		F2C9DFB8A58C0F00D4BCC4D09A26EB55 /* LogStreamerRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F2FFB60940A551AA3E6661DFB49E24 /* LogStreamerRuntime.swift */; };
+		C0C2837D15D4FD0182664AF3EF81B51B /* UploadClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2381CF73F0556B9599339B6F7F89A743 /* UploadClient.swift */; };
+		C882D9151D773214D07E73F31D6C1614 /* LogStreamerKit-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = A0F9FBFAFFF65E7963625D97113D0939 /* LogStreamerKit-dummy.m */; };
+		D010BB9931D6623DDA5C5E2B5952B52B /* BatchBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 078E3AA9980BFA69EA26AF672BFFC3A1 /* BatchBuffer.swift */; };
+		D9AF1237E3D6D1B35718C66FF8E76352 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9ABBFEE9D45893EF29DF1412CFF9257 /* AppLogger.swift */; };
+		E899E55EA1A1B6687088DA9DF336C2FF /* InstrumentedURLSessionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436B807CD307C3FD8857F0CBEFAACF6D /* InstrumentedURLSessionFactory.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		60C907871346C4ED00A591F4E25A7284 /* PBXContainerItemProxy */ = {
+		B71394B6ACF5C88C39064C9F1B9E7BEF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
@@ -43,58 +44,50 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		067D6D2BD089991B19144DAC20EFA613 /* ConsentManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConsentManager.swift; sourceTree = "<group>"; };
+		03E3639C1942595DF0CD8B689E2EE963 /* LogStreamerKit-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "LogStreamerKit-umbrella.h"; sourceTree = "<group>"; };
+		03F9C685C6AF7972EF84B619EAB8E171 /* LogStreamerKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = LogStreamerKit.debug.xcconfig; sourceTree = "<group>"; };
+		078E3AA9980BFA69EA26AF672BFFC3A1 /* BatchBuffer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BatchBuffer.swift; sourceTree = "<group>"; };
 		0BC24D5D034AEC8299BDB2FB87068A92 /* Pods-PodsExample.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-PodsExample.modulemap"; sourceTree = "<group>"; };
+		0DAE78111724824FE05974D6D28EF802 /* NetworkInspectorStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NetworkInspectorStore.swift; sourceTree = "<group>"; };
+		1072CA1C98B5923B02CC71DFD88CA7FA /* LogStreamerKit.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = LogStreamerKit.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		140D8B8FC701F74F21925E856178FF9E /* Pods-PodsExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PodsExample.release.xcconfig"; sourceTree = "<group>"; };
-		15AFC3A0C3D9E49F08BC204F88F87ADF /* LogStreamerConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerConfig.swift; sourceTree = "<group>"; };
-		164D26F631E9103CE6CCC61C52983810 /* RedactionEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RedactionEngine.swift; sourceTree = "<group>"; };
 		1E693813F873FAD4355A8FEF3F2E5273 /* Pods-PodsExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PodsExample.debug.xcconfig"; sourceTree = "<group>"; };
-		1E77DB5A9E07CC1411DCC1B2C0210A54 /* LogStreamer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamer.swift; sourceTree = "<group>"; };
 		237457ED5AE3BFAA755E5E37BCC13119 /* Pods-PodsExample-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-PodsExample-umbrella.h"; sourceTree = "<group>"; };
-		26242672BC8419BED1EDA1BD0E62FBCD /* LogStreamerKit-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "LogStreamerKit-dummy.m"; sourceTree = "<group>"; };
-		2707771B38BA59522F9433180FDB5781 /* LogStreamerKit-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "LogStreamerKit-umbrella.h"; sourceTree = "<group>"; };
-		2DD96C7EEFD65218D300F08D948BBE32 /* BatchBuffer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BatchBuffer.swift; sourceTree = "<group>"; };
-		2EFE7555EE9BACA4EB151C2AE2624A43 /* InstrumentedURLSessionFactory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InstrumentedURLSessionFactory.swift; sourceTree = "<group>"; };
+		2381CF73F0556B9599339B6F7F89A743 /* UploadClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UploadClient.swift; sourceTree = "<group>"; };
+		24DFE9031A1B10AD3C9848C730D570A2 /* SessionStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		2F3A6CE74EE5D72DFC7C25779E140D2D /* LogStreamerKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = LogStreamerKit.release.xcconfig; sourceTree = "<group>"; };
+		311B7DA966266A27967BBA59DB415D8B /* ConsentManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConsentManager.swift; sourceTree = "<group>"; };
+		31C026F990FCACF820B099F380593CAD /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE; sourceTree = "<group>"; };
+		37BBCD252C18B3F5FA10D5849136728C /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
 		39423DBDD646D40AA787D494A6DFB72A /* Pods-PodsExample-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-PodsExample-dummy.m"; sourceTree = "<group>"; };
-		47E208C3492D59C8089D56DD459DB55C /* LogStreamerLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerLogger.swift; sourceTree = "<group>"; };
-		5401E50DC2AC5923F3EEC3AA819642AB /* LogStreamerKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = LogStreamerKit.debug.xcconfig; sourceTree = "<group>"; };
-		60FFBBBF95544485263F89029C6CA380 /* LogStreamerKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "LogStreamerKit-prefix.pch"; sourceTree = "<group>"; };
-		63F778FCB47530489724B0D65CCF41FE /* SessionStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
-		6469BE98D7A9B4C81583C43ADC8D15D8 /* LogStreamerKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = LogStreamerKit.release.xcconfig; sourceTree = "<group>"; };
+		436B807CD307C3FD8857F0CBEFAACF6D /* InstrumentedURLSessionFactory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InstrumentedURLSessionFactory.swift; sourceTree = "<group>"; };
+		628A63B950DC2EC4E4C24E7E2E2B0188 /* LogStreamerNetworkInspectorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerNetworkInspectorView.swift; sourceTree = "<group>"; };
 		68BCBA02326F7C7CF8B7A40AF889D4EC /* Pods-PodsExample-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PodsExample-Info.plist"; sourceTree = "<group>"; };
-		6ABF1C1D4266127BF60ACC8D8DA30DC1 /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
-		70030C508932D76BC5B8B0D12702CA2F /* LogStreamerKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "LogStreamerKit-Info.plist"; sourceTree = "<group>"; };
+		708AF013B9736D8BF1228010CC743D45 /* RedactionEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RedactionEngine.swift; sourceTree = "<group>"; };
+		7495804532F27104366F16537847A248 /* LogStreamerLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerLogger.swift; sourceTree = "<group>"; };
 		7E1DDD6A72B3B3DEF40644BDC49F16A8 /* Pods-PodsExample */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-PodsExample"; path = Pods_PodsExample.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8193349D819536E58C58A34C1B7DF545 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		826AFD6C78F873D6617EE63431A9F2E5 /* LogStreamerKit.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = LogStreamerKit.modulemap; sourceTree = "<group>"; };
-		88F2FFB60940A551AA3E6661DFB49E24 /* LogStreamerRuntime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerRuntime.swift; sourceTree = "<group>"; };
-		8E0DB330E6450A9C0502FF96B7DCA427 /* UploadClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UploadClient.swift; sourceTree = "<group>"; };
-		9645712977E7A24786370BA7BDDBF68F /* LogStreamerKit.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = LogStreamerKit.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		8393BC572AF97EF63E98F810E54E5122 /* LogStreamer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamer.swift; sourceTree = "<group>"; };
+		9BCD02FEA391CEEC71D44F56436CC9FA /* LogStreamerSessionOverlayManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerSessionOverlayManager.swift; sourceTree = "<group>"; };
 		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		9DDD16519F55AD5C0D46B31B0D63C172 /* Pods-PodsExample-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-PodsExample-acknowledgements.markdown"; sourceTree = "<group>"; };
 		9E49D09E9620573CAF400DC20A86DEB6 /* Pods-PodsExample-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-PodsExample-frameworks.sh"; sourceTree = "<group>"; };
-		B14C5874424D65E1C71ABA76FC7922AD /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE; sourceTree = "<group>"; };
-		BAF68B3BB2F32D65A43661E3D4B18D56 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
-		C042F7E14C0891242404268FADF0E836 /* LogStreamerNetworkInspectorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerNetworkInspectorView.swift; sourceTree = "<group>"; };
+		A0F9FBFAFFF65E7963625D97113D0939 /* LogStreamerKit-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "LogStreamerKit-dummy.m"; sourceTree = "<group>"; };
+		A6910EAFC30AFD1666AE8DAEADBC1AA6 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B08DC16302C9B9DCC355EC46E43FD7B0 /* ISO8601DateFormatter+Shared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "ISO8601DateFormatter+Shared.swift"; sourceTree = "<group>"; };
+		B769F3E45A6CE5AD108781A4AA50C600 /* LogStreamerConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerConfig.swift; sourceTree = "<group>"; };
+		BAD387C864B615B2F1DC8F469519B94D /* LogStreamerRuntime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogStreamerRuntime.swift; sourceTree = "<group>"; };
+		BDA747E191891040C8E630A9B9FCB0B0 /* LogStreamerKit.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = LogStreamerKit.modulemap; sourceTree = "<group>"; };
+		D783B4752185AA25EDE6DDCD54DDB664 /* LogStreamerKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "LogStreamerKit-prefix.pch"; sourceTree = "<group>"; };
 		D7B38F7097633ED0075E869FCA3052FC /* LogStreamerKit */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = LogStreamerKit; path = LogStreamerKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		D88D20144994A18B10700EAB55A7BF8C /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		DF96BAAF455A31E19E3C0EBABD93A033 /* PushPayloadParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PushPayloadParser.swift; sourceTree = "<group>"; };
-		E180447F3962C7897DD71BB6A216231B /* NetworkInspectorStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NetworkInspectorStore.swift; sourceTree = "<group>"; };
-		E9AE78E77EB45FBB07DB5A724AADBABE /* ISO8601DateFormatter+Shared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "ISO8601DateFormatter+Shared.swift"; sourceTree = "<group>"; };
+		E555CAFC5D9250ED98E19F717582AB95 /* PushPayloadParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PushPayloadParser.swift; sourceTree = "<group>"; };
 		ECF4CA3AF5536D14B4E015504E7AEEC0 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/UIKit.framework; sourceTree = DEVELOPER_DIR; };
+		EFB2A13F26871BD33725319AB0F74EDA /* LogStreamerKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "LogStreamerKit-Info.plist"; sourceTree = "<group>"; };
 		F087C0D0E683313C257518F8FC07029B /* Pods-PodsExample-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PodsExample-acknowledgements.plist"; sourceTree = "<group>"; };
+		F9ABBFEE9D45893EF29DF1412CFF9257 /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		1D84E78666DAE848F1AE6AA01B2AA13A /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				F0FF299662DF500A5B4AEAA798EEFE58 /* Foundation.framework in Frameworks */,
-				30ADAB567F4FF553A4F33E608DF1BC49 /* UIKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		5B46FA1F897DDD5661DE8F6D8C1D2E06 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -103,17 +96,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		78CBD4D788C16D40F233A141F141EFA3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				32E041C40291DABA8B3A2C9C1DA3B1F9 /* Foundation.framework in Frameworks */,
+				8982B3D6DED20DE02690E51F00CB1B92 /* UIKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		013104094DA1F6635EAC40F32D8102F2 /* Network */ = {
+		123F3E4F2B25454FBABD3D7199C2DC36 /* Consent */ = {
 			isa = PBXGroup;
 			children = (
-				2EFE7555EE9BACA4EB151C2AE2624A43 /* InstrumentedURLSessionFactory.swift */,
-				E180447F3962C7897DD71BB6A216231B /* NetworkInspectorStore.swift */,
+				311B7DA966266A27967BBA59DB415D8B /* ConsentManager.swift */,
 			);
-			name = Network;
-			path = Sources/LogStreamerKit/Network;
+			name = Consent;
+			path = Sources/LogStreamerKit/Consent;
 			sourceTree = "<group>";
 		};
 		1628BF05B4CAFDCC3549A101F5A10A17 /* Frameworks */ = {
@@ -122,24 +123,6 @@
 				1DE6440B6853131A80C53DDA34375AAB /* iOS */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		1886DF239B8348CE8927623FCC655E6E /* Support */ = {
-			isa = PBXGroup;
-			children = (
-				E9AE78E77EB45FBB07DB5A724AADBABE /* ISO8601DateFormatter+Shared.swift */,
-			);
-			name = Support;
-			path = Sources/LogStreamerKit/Support;
-			sourceTree = "<group>";
-		};
-		1C591B88B8816EA155FB2EF70A6B492B /* Upload */ = {
-			isa = PBXGroup;
-			children = (
-				8E0DB330E6450A9C0502FF96B7DCA427 /* UploadClient.swift */,
-			);
-			name = Upload;
-			path = Sources/LogStreamerKit/Upload;
 			sourceTree = "<group>";
 		};
 		1DE6440B6853131A80C53DDA34375AAB /* iOS */ = {
@@ -151,15 +134,6 @@
 			name = iOS;
 			sourceTree = "<group>";
 		};
-		23837918ABEF4B3899B62C6FC4DD3A62 /* Buffer */ = {
-			isa = PBXGroup;
-			children = (
-				2DD96C7EEFD65218D300F08D948BBE32 /* BatchBuffer.swift */,
-			);
-			name = Buffer;
-			path = Sources/LogStreamerKit/Buffer;
-			sourceTree = "<group>";
-		};
 		2CE3A81A783DAEBB3EC23B65212DD32F /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -169,54 +143,78 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		4F25E018709B824436B406683AC2F99F /* Core */ = {
+		3F888E2AD07A2262BD7679633289EE77 /* Pod */ = {
 			isa = PBXGroup;
 			children = (
-				88F2FFB60940A551AA3E6661DFB49E24 /* LogStreamerRuntime.swift */,
-				D88D20144994A18B10700EAB55A7BF8C /* Models.swift */,
-			);
-			name = Core;
-			path = Sources/LogStreamerKit/Core;
-			sourceTree = "<group>";
-		};
-		4FE287242FB6D4EB22731C2BD889435C /* Pod */ = {
-			isa = PBXGroup;
-			children = (
-				B14C5874424D65E1C71ABA76FC7922AD /* LICENSE */,
-				9645712977E7A24786370BA7BDDBF68F /* LogStreamerKit.podspec */,
-				BAF68B3BB2F32D65A43661E3D4B18D56 /* README.md */,
+				31C026F990FCACF820B099F380593CAD /* LICENSE */,
+				1072CA1C98B5923B02CC71DFD88CA7FA /* LogStreamerKit.podspec */,
+				37BBCD252C18B3F5FA10D5849136728C /* README.md */,
 			);
 			name = Pod;
 			sourceTree = "<group>";
 		};
-		72E4B572AF9A8788C2238CA001A616F5 /* Push */ = {
+		51BC0F09F0634468446EEB180F424346 /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				DF96BAAF455A31E19E3C0EBABD93A033 /* PushPayloadParser.swift */,
+				BDA747E191891040C8E630A9B9FCB0B0 /* LogStreamerKit.modulemap */,
+				A0F9FBFAFFF65E7963625D97113D0939 /* LogStreamerKit-dummy.m */,
+				EFB2A13F26871BD33725319AB0F74EDA /* LogStreamerKit-Info.plist */,
+				D783B4752185AA25EDE6DDCD54DDB664 /* LogStreamerKit-prefix.pch */,
+				03E3639C1942595DF0CD8B689E2EE963 /* LogStreamerKit-umbrella.h */,
+				03F9C685C6AF7972EF84B619EAB8E171 /* LogStreamerKit.debug.xcconfig */,
+				2F3A6CE74EE5D72DFC7C25779E140D2D /* LogStreamerKit.release.xcconfig */,
 			);
-			name = Push;
-			path = Sources/LogStreamerKit/Push;
+			name = "Support Files";
+			path = "Examples/PodsExample/Pods/Target Support Files/LogStreamerKit";
 			sourceTree = "<group>";
 		};
-		7F09938CB8B79A933C30DF594D8EE94B /* LogStreamerKit */ = {
+		6B89CBEFC6D66E6207BF20C27599F69E /* Buffer */ = {
 			isa = PBXGroup;
 			children = (
-				23837918ABEF4B3899B62C6FC4DD3A62 /* Buffer */,
-				BAABBE9B641C5D7CAA1BBC7016A8C101 /* Consent */,
-				4F25E018709B824436B406683AC2F99F /* Core */,
-				B5B5FF79C9DFCC329054CF3E2A50113B /* Logging */,
-				013104094DA1F6635EAC40F32D8102F2 /* Network */,
-				4FE287242FB6D4EB22731C2BD889435C /* Pod */,
-				F5ADAB0E19E9B2D43BAE81805C21C439 /* Public */,
-				72E4B572AF9A8788C2238CA001A616F5 /* Push */,
-				A6F2D3594AEC121E3DCAD9A2B5991FE5 /* Redaction */,
-				9EF50ADD1B9394651BFE9AA63C4F1FD8 /* Storage */,
-				1886DF239B8348CE8927623FCC655E6E /* Support */,
-				FCF507D19BF6FF425C20BD9206FEDF1C /* Support Files */,
-				1C591B88B8816EA155FB2EF70A6B492B /* Upload */,
+				078E3AA9980BFA69EA26AF672BFFC3A1 /* BatchBuffer.swift */,
+			);
+			name = Buffer;
+			path = Sources/LogStreamerKit/Buffer;
+			sourceTree = "<group>";
+		};
+		6EA76C84DAE04C819A2D5016C14441F7 /* LogStreamerKit */ = {
+			isa = PBXGroup;
+			children = (
+				6B89CBEFC6D66E6207BF20C27599F69E /* Buffer */,
+				123F3E4F2B25454FBABD3D7199C2DC36 /* Consent */,
+				FEB98F08F66CB3C1A82AD5DCD8F59EAE /* Core */,
+				92F58F08D6478CA5F5A97EDB408EB3DB /* Logging */,
+				8E40B773D0BCD94C9938F85EA36F29E8 /* Network */,
+				3F888E2AD07A2262BD7679633289EE77 /* Pod */,
+				CF48C14F82746F41A3BBB4C464189B72 /* Public */,
+				8A38C01AB158E48804C0915A699785D8 /* Push */,
+				7BFE100D88ECB80757F24883798A64D8 /* Redaction */,
+				B88B91DD89A4D2064C8EBAB72443E01D /* Storage */,
+				708C6800CD8AC0FD8E833F28B8C0F0F7 /* Support */,
+				51BC0F09F0634468446EEB180F424346 /* Support Files */,
+				A78B12485B7B55EE4A4378777FDD51E7 /* Upload */,
 			);
 			name = LogStreamerKit;
 			path = ../../..;
+			sourceTree = "<group>";
+		};
+		708C6800CD8AC0FD8E833F28B8C0F0F7 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				B08DC16302C9B9DCC355EC46E43FD7B0 /* ISO8601DateFormatter+Shared.swift */,
+				9BCD02FEA391CEEC71D44F56436CC9FA /* LogStreamerSessionOverlayManager.swift */,
+			);
+			name = Support;
+			path = Sources/LogStreamerKit/Support;
+			sourceTree = "<group>";
+		};
+		7BFE100D88ECB80757F24883798A64D8 /* Redaction */ = {
+			isa = PBXGroup;
+			children = (
+				708AF013B9736D8BF1228010CC743D45 /* RedactionEngine.swift */,
+			);
+			name = Redaction;
+			path = Sources/LogStreamerKit/Redaction;
 			sourceTree = "<group>";
 		};
 		8815F6CC816B7A785E1CF28CD9B78849 /* Targets Support Files */ = {
@@ -227,30 +225,49 @@
 			name = "Targets Support Files";
 			sourceTree = "<group>";
 		};
+		8A38C01AB158E48804C0915A699785D8 /* Push */ = {
+			isa = PBXGroup;
+			children = (
+				E555CAFC5D9250ED98E19F717582AB95 /* PushPayloadParser.swift */,
+			);
+			name = Push;
+			path = Sources/LogStreamerKit/Push;
+			sourceTree = "<group>";
+		};
+		8E40B773D0BCD94C9938F85EA36F29E8 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				436B807CD307C3FD8857F0CBEFAACF6D /* InstrumentedURLSessionFactory.swift */,
+				0DAE78111724824FE05974D6D28EF802 /* NetworkInspectorStore.swift */,
+			);
+			name = Network;
+			path = Sources/LogStreamerKit/Network;
+			sourceTree = "<group>";
+		};
+		92F58F08D6478CA5F5A97EDB408EB3DB /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				F9ABBFEE9D45893EF29DF1412CFF9257 /* AppLogger.swift */,
+			);
+			name = Logging;
+			path = Sources/LogStreamerKit/Logging;
+			sourceTree = "<group>";
+		};
 		949822D5F7B2C54D9740025C44420A63 /* Development Pods */ = {
 			isa = PBXGroup;
 			children = (
-				7F09938CB8B79A933C30DF594D8EE94B /* LogStreamerKit */,
+				6EA76C84DAE04C819A2D5016C14441F7 /* LogStreamerKit */,
 			);
 			name = "Development Pods";
 			sourceTree = "<group>";
 		};
-		9EF50ADD1B9394651BFE9AA63C4F1FD8 /* Storage */ = {
+		A78B12485B7B55EE4A4378777FDD51E7 /* Upload */ = {
 			isa = PBXGroup;
 			children = (
-				63F778FCB47530489724B0D65CCF41FE /* SessionStore.swift */,
+				2381CF73F0556B9599339B6F7F89A743 /* UploadClient.swift */,
 			);
-			name = Storage;
-			path = Sources/LogStreamerKit/Storage;
-			sourceTree = "<group>";
-		};
-		A6F2D3594AEC121E3DCAD9A2B5991FE5 /* Redaction */ = {
-			isa = PBXGroup;
-			children = (
-				164D26F631E9103CE6CCC61C52983810 /* RedactionEngine.swift */,
-			);
-			name = Redaction;
-			path = Sources/LogStreamerKit/Redaction;
+			name = Upload;
+			path = Sources/LogStreamerKit/Upload;
 			sourceTree = "<group>";
 		};
 		B54C7568D89432AD7D81BF21E6D35715 /* Pods-PodsExample */ = {
@@ -270,22 +287,13 @@
 			path = "Target Support Files/Pods-PodsExample";
 			sourceTree = "<group>";
 		};
-		B5B5FF79C9DFCC329054CF3E2A50113B /* Logging */ = {
+		B88B91DD89A4D2064C8EBAB72443E01D /* Storage */ = {
 			isa = PBXGroup;
 			children = (
-				6ABF1C1D4266127BF60ACC8D8DA30DC1 /* AppLogger.swift */,
+				24DFE9031A1B10AD3C9848C730D570A2 /* SessionStore.swift */,
 			);
-			name = Logging;
-			path = Sources/LogStreamerKit/Logging;
-			sourceTree = "<group>";
-		};
-		BAABBE9B641C5D7CAA1BBC7016A8C101 /* Consent */ = {
-			isa = PBXGroup;
-			children = (
-				067D6D2BD089991B19144DAC20EFA613 /* ConsentManager.swift */,
-			);
-			name = Consent;
-			path = Sources/LogStreamerKit/Consent;
+			name = Storage;
+			path = Sources/LogStreamerKit/Storage;
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
@@ -299,31 +307,26 @@
 			);
 			sourceTree = "<group>";
 		};
-		F5ADAB0E19E9B2D43BAE81805C21C439 /* Public */ = {
+		CF48C14F82746F41A3BBB4C464189B72 /* Public */ = {
 			isa = PBXGroup;
 			children = (
-				1E77DB5A9E07CC1411DCC1B2C0210A54 /* LogStreamer.swift */,
-				15AFC3A0C3D9E49F08BC204F88F87ADF /* LogStreamerConfig.swift */,
-				47E208C3492D59C8089D56DD459DB55C /* LogStreamerLogger.swift */,
-				C042F7E14C0891242404268FADF0E836 /* LogStreamerNetworkInspectorView.swift */,
+				8393BC572AF97EF63E98F810E54E5122 /* LogStreamer.swift */,
+				B769F3E45A6CE5AD108781A4AA50C600 /* LogStreamerConfig.swift */,
+				7495804532F27104366F16537847A248 /* LogStreamerLogger.swift */,
+				628A63B950DC2EC4E4C24E7E2E2B0188 /* LogStreamerNetworkInspectorView.swift */,
 			);
 			name = Public;
 			path = Sources/LogStreamerKit/Public;
 			sourceTree = "<group>";
 		};
-		FCF507D19BF6FF425C20BD9206FEDF1C /* Support Files */ = {
+		FEB98F08F66CB3C1A82AD5DCD8F59EAE /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				826AFD6C78F873D6617EE63431A9F2E5 /* LogStreamerKit.modulemap */,
-				26242672BC8419BED1EDA1BD0E62FBCD /* LogStreamerKit-dummy.m */,
-				70030C508932D76BC5B8B0D12702CA2F /* LogStreamerKit-Info.plist */,
-				60FFBBBF95544485263F89029C6CA380 /* LogStreamerKit-prefix.pch */,
-				2707771B38BA59522F9433180FDB5781 /* LogStreamerKit-umbrella.h */,
-				5401E50DC2AC5923F3EEC3AA819642AB /* LogStreamerKit.debug.xcconfig */,
-				6469BE98D7A9B4C81583C43ADC8D15D8 /* LogStreamerKit.release.xcconfig */,
+				BAD387C864B615B2F1DC8F469519B94D /* LogStreamerRuntime.swift */,
+				A6910EAFC30AFD1666AE8DAEADBC1AA6 /* Models.swift */,
 			);
-			name = "Support Files";
-			path = "Examples/PodsExample/Pods/Target Support Files/LogStreamerKit";
+			name = Core;
+			path = Sources/LogStreamerKit/Core;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -337,11 +340,11 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		EBDE94ACB21F58F3DD7B745441E3C287 /* Headers */ = {
+		31F96CD823CD4C6FAA92FB939E7A427F /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0906FFDEC776E771CB04B3B1BE0CFFC8 /* LogStreamerKit-umbrella.h in Headers */,
+				51183B251600B55B0E02DFABEF78EA94 /* LogStreamerKit-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -350,12 +353,12 @@
 /* Begin PBXNativeTarget section */
 		3CAF94E01500DE2B78D608B41F74146F /* LogStreamerKit */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 3EF173014ED7D00E1C85C4BC0F67A890 /* Build configuration list for PBXNativeTarget "LogStreamerKit" */;
+			buildConfigurationList = 5925186CAAF792C764AE7FC50E4125B3 /* Build configuration list for PBXNativeTarget "LogStreamerKit" */;
 			buildPhases = (
-				EBDE94ACB21F58F3DD7B745441E3C287 /* Headers */,
-				0BC71B34F942E6EE90A5DEBCA75916EE /* Sources */,
-				1D84E78666DAE848F1AE6AA01B2AA13A /* Frameworks */,
-				FEBC456622ADD535F046795D801CE618 /* Resources */,
+				31F96CD823CD4C6FAA92FB939E7A427F /* Headers */,
+				C6A05DFE96E1D8C69461961B54A9A3E2 /* Sources */,
+				78CBD4D788C16D40F233A141F141EFA3 /* Frameworks */,
+				AF9A7C491A85559143CCB62BDF1D9F86 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -378,7 +381,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				8810C3D7E21B9468B339CB3D4E6A4C50 /* PBXTargetDependency */,
+				E1E5D9442D1E65D4EB5E6662ECFD4B1D /* PBXTargetDependency */,
 			);
 			name = "Pods-PodsExample";
 			productName = Pods_PodsExample;
@@ -416,14 +419,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		B64280358D312EE859A54848009B9E53 /* Resources */ = {
+		AF9A7C491A85559143CCB62BDF1D9F86 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		FEBC456622ADD535F046795D801CE618 /* Resources */ = {
+		B64280358D312EE859A54848009B9E53 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -433,30 +436,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		0BC71B34F942E6EE90A5DEBCA75916EE /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8127B6B396736C174C2B707CD0F8FC14 /* AppLogger.swift in Sources */,
-				759A0A2931E1FC330F59F2ECFDED9414 /* BatchBuffer.swift in Sources */,
-				920AD40A11B6D90D683993C42A8B01DF /* ConsentManager.swift in Sources */,
-				C2495A5D88AB47C114F0F93B65E0B8A0 /* InstrumentedURLSessionFactory.swift in Sources */,
-				D0C8373BFDE1AEF9DB99891F047E4C39 /* ISO8601DateFormatter+Shared.swift in Sources */,
-				1FA329B944EE2CDCD6805F671F555654 /* LogStreamer.swift in Sources */,
-				2551DB5D2B1A141C94193A588DAA33D7 /* LogStreamerConfig.swift in Sources */,
-				788B2C2BA47B2813F796926697CB5697 /* LogStreamerKit-dummy.m in Sources */,
-				048A907213B6A883078C75E9A110A378 /* LogStreamerLogger.swift in Sources */,
-				0A7B8FBA61D8E9BEE2DD89AADFEA7851 /* LogStreamerNetworkInspectorView.swift in Sources */,
-				F2C9DFB8A58C0F00D4BCC4D09A26EB55 /* LogStreamerRuntime.swift in Sources */,
-				408A9EFF4AA0A4C3BEB338B19794EC81 /* Models.swift in Sources */,
-				A4F899CF6E7903045E2A92BB1C6E35E8 /* NetworkInspectorStore.swift in Sources */,
-				BB5621D392ABF286981CEAD45BB22AC4 /* PushPayloadParser.swift in Sources */,
-				6CF0CBD73977EFC82667498409247FCD /* RedactionEngine.swift in Sources */,
-				642EDDA4BD2C7647EE58F16D6EC8B86D /* SessionStore.swift in Sources */,
-				8EC11BE986A207B919CE7F8BCC3AD6F2 /* UploadClient.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		71BE20F5D5C52D9527F2B57D8198264C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -465,14 +444,39 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C6A05DFE96E1D8C69461961B54A9A3E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9AF1237E3D6D1B35718C66FF8E76352 /* AppLogger.swift in Sources */,
+				D010BB9931D6623DDA5C5E2B5952B52B /* BatchBuffer.swift in Sources */,
+				1363D98C06056E7FDD322872367B944A /* ConsentManager.swift in Sources */,
+				E899E55EA1A1B6687088DA9DF336C2FF /* InstrumentedURLSessionFactory.swift in Sources */,
+				68D32A13E6158C42E55E37CC95CB825B /* ISO8601DateFormatter+Shared.swift in Sources */,
+				9BEE6905CB4809CC6060A2E4071B691D /* LogStreamer.swift in Sources */,
+				B3CF968C1CB9F559653639087B94871E /* LogStreamerConfig.swift in Sources */,
+				C882D9151D773214D07E73F31D6C1614 /* LogStreamerKit-dummy.m in Sources */,
+				912F9EEA68F194FCF2AD08D09D6723D9 /* LogStreamerLogger.swift in Sources */,
+				77992ED89903E092C0FECA94B184460A /* LogStreamerNetworkInspectorView.swift in Sources */,
+				4A8804DEB3C3BA4A93F3AF34B17F9698 /* LogStreamerRuntime.swift in Sources */,
+				A8DACF0C1E74971DE8CF67935B14ECF3 /* LogStreamerSessionOverlayManager.swift in Sources */,
+				298DF07699EC47DB3E6CCACD7418E228 /* Models.swift in Sources */,
+				4A8A516F137EF48B67E0017555C2CAE6 /* NetworkInspectorStore.swift in Sources */,
+				4FD7160035CD016F82A1487D3BA47047 /* PushPayloadParser.swift in Sources */,
+				6C1A924EAE472E6E31E68497AEC60FB4 /* RedactionEngine.swift in Sources */,
+				27BCB18CF0B8A6131BA718D015FA131A /* SessionStore.swift in Sources */,
+				C0C2837D15D4FD0182664AF3EF81B51B /* UploadClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		8810C3D7E21B9468B339CB3D4E6A4C50 /* PBXTargetDependency */ = {
+		E1E5D9442D1E65D4EB5E6662ECFD4B1D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = LogStreamerKit;
 			target = 3CAF94E01500DE2B78D608B41F74146F /* LogStreamerKit */;
-			targetProxy = 60C907871346C4ED00A591F4E25A7284 /* PBXContainerItemProxy */;
+			targetProxy = B71394B6ACF5C88C39064C9F1B9E7BEF /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -550,79 +554,6 @@
 			};
 			name = Release;
 		};
-		47E8FD21D335096601EA76F93572C695 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6469BE98D7A9B4C81583C43ADC8D15D8 /* LogStreamerKit.release.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/LogStreamerKit/LogStreamerKit-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit.modulemap";
-				PRODUCT_MODULE_NAME = LogStreamerKit;
-				PRODUCT_NAME = LogStreamerKit;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.10;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
-		4AA18DB8C5DB1091016070841000EBAC /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5401E50DC2AC5923F3EEC3AA819642AB /* LogStreamerKit.debug.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/LogStreamerKit/LogStreamerKit-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit.modulemap";
-				PRODUCT_MODULE_NAME = LogStreamerKit;
-				PRODUCT_NAME = LogStreamerKit;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.10;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
 		6A5C026ED62BBFE3380CD257EEFAEB20 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -689,6 +620,79 @@
 			};
 			name = Debug;
 		};
+		A43B5D39F1269E6EEB87925202BB6AEA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 03F9C685C6AF7972EF84B619EAB8E171 /* LogStreamerKit.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/LogStreamerKit/LogStreamerKit-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit.modulemap";
+				PRODUCT_MODULE_NAME = LogStreamerKit;
+				PRODUCT_NAME = LogStreamerKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		D9C00025DA5475688EAE10FECB09FFC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2F3A6CE74EE5D72DFC7C25779E140D2D /* LogStreamerKit.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/LogStreamerKit/LogStreamerKit-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/LogStreamerKit/LogStreamerKit.modulemap";
+				PRODUCT_MODULE_NAME = LogStreamerKit;
+				PRODUCT_NAME = LogStreamerKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 		E873CA97BD124B21839AF13C9BE1CD18 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -754,20 +758,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		3EF173014ED7D00E1C85C4BC0F67A890 /* Build configuration list for PBXNativeTarget "LogStreamerKit" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4AA18DB8C5DB1091016070841000EBAC /* Debug */,
-				47E8FD21D335096601EA76F93572C695 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6A5C026ED62BBFE3380CD257EEFAEB20 /* Debug */,
 				E873CA97BD124B21839AF13C9BE1CD18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5925186CAAF792C764AE7FC50E4125B3 /* Build configuration list for PBXNativeTarget "LogStreamerKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A43B5D39F1269E6EEB87925202BB6AEA /* Debug */,
+				D9C00025DA5475688EAE10FECB09FFC7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -100,6 +100,11 @@ public enum LogStreamer {
         await runtime.applicationWillTerminate()
     }
 
+    /// Stops the current active log sharing session from the device side.
+    public static func stopSharingLogs() async {
+        await runtime.stopCurrentSessionFromUser()
+    }
+
     /// Creates a URLSession that routes traffic through the instrumented URLProtocol once.
     /// - Parameters:
     ///   - configuration: The session configuration to instrument.
@@ -111,7 +116,10 @@ public enum LogStreamer {
         delegate: URLSessionDelegate? = nil,
         delegateQueue: OperationQueue? = nil
     ) -> URLSession {
-        InstrumentedURLSessionFactory.makeSession(
+        guard runtime.shouldInstrumentNetworkTraffic() else {
+            return URLSession(configuration: configuration, delegate: delegate, delegateQueue: delegateQueue)
+        }
+        return InstrumentedURLSessionFactory.makeSession(
             configuration: configuration,
             delegate: delegate,
             delegateQueue: delegateQueue

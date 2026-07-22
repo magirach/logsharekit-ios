@@ -5,6 +5,12 @@
 - Swift Package Manager
 - CocoaPods
 
+You can now choose which SDK features are initialized at startup:
+
+- `.logSharing`
+- `.networkInspector`
+- `.all`
+
 ## What is included
 
 - SPM package: [Package.swift](/Users/atiqaakif/Documents/logs_stream/ios/Package.swift)
@@ -16,6 +22,7 @@
 ## Library features in this scaffold
 
 - library-owned consent prompt
+- library-owned session sharing overlay with stop action
 - push-driven start and stop handling
 - local session persistence
 - app logging API
@@ -63,6 +70,13 @@ Use the local package or add the package repository and import:
 
 ```swift
 import LogStreamerKit
+
+let config = LogStreamerConfig(
+    baseURL: URL(string: "https://example.com")!,
+    appId: "consumer-ios",
+    environment: "production",
+    enabledFeatures: [.logSharing]
+)
 ```
 
 ### CocoaPods
@@ -124,6 +138,7 @@ Useful helpers:
 - `LogStreamer.handleRemoteNotification(userInfo:)`
 - `LogStreamer.handleRemoteNotification(userInfo:completion:)`
 - `LogStreamer.deviceTokenString(from:)`
+- `LogStreamer.stopSharingLogs()`
 - `LogStreamer.makeInstrumentedSession(configuration:delegate:delegateQueue:)`
 - `LogStreamer.networkEntries()`
 - `LogStreamer.clearNetworkEntries()`
@@ -133,6 +148,8 @@ Useful helpers:
 If you want a built-in in-app network viewer instead of a separate tool like Netfox, use `LogStreamer.makeInstrumentedSession(...)` for the sessions you want to capture and present `LogStreamerNetworkInspectorView()` anywhere in your SwiftUI app.
 
 When a `start_logging` push arrives while the app is backgrounded or relaunched in the background, LogStreamer now persists the pending session and defers the consent popup until the app becomes active.
+
+On iOS, accepted logging sessions now also show a small SDK-owned floating overlay while logs are actively being shared. Tapping it expands the card and exposes a stop action. Set `showsSessionOverlay: false` in `LogStreamerConfig` if you need to disable that UI.
 
 ## Real APNs delivery requirements
 

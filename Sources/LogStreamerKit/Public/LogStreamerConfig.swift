@@ -1,5 +1,18 @@
 import Foundation
 
+/// Selects which SDK capabilities should be active after `LogStreamer.initialize(config:)`.
+public struct LogStreamerFeatures: OptionSet, Sendable {
+    public let rawValue: Int
+
+    public static let logSharing = LogStreamerFeatures(rawValue: 1 << 0)
+    public static let networkInspector = LogStreamerFeatures(rawValue: 1 << 1)
+    public static let all: LogStreamerFeatures = [.logSharing, .networkInspector]
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
+}
+
 /// Copy shown to the user before a server-started logging session begins.
 public struct ConsentCopy {
     public var title: String
@@ -53,7 +66,9 @@ public struct LogStreamerConfig {
     public var baseURL: URL
     public var appId: String
     public var environment: String
+    public var enabledFeatures: LogStreamerFeatures
     public var consentCopy: ConsentCopy
+    public var showsSessionOverlay: Bool
     public var redactedKeys: Set<String>
     public var batchPolicy: BatchPolicy
     public var networkInspectorMaxEntries: Int
@@ -69,7 +84,9 @@ public struct LogStreamerConfig {
     ///   - baseURL: The default backend base URL used before any push-supplied override is received.
     ///   - appId: The application identifier sent with callbacks and uploads.
     ///   - environment: The logical app environment, such as debug or production.
+    ///   - enabledFeatures: The SDK features that should be initialized for this app launch.
     ///   - consentCopy: The user-facing copy used in the consent alert.
+    ///   - showsSessionOverlay: When `true`, iOS hosts get a library-owned floating indicator while logs are actively being shared.
     ///   - redactedKeys: The case-insensitive keys that should be masked before upload.
     ///   - batchPolicy: The local buffering and flush policy for event uploads.
     ///   - networkInspectorMaxEntries: The maximum number of captured network entries kept for in-app inspection.
@@ -83,7 +100,9 @@ public struct LogStreamerConfig {
         baseURL: URL,
         appId: String,
         environment: String,
+        enabledFeatures: LogStreamerFeatures = .all,
         consentCopy: ConsentCopy = ConsentCopy(),
+        showsSessionOverlay: Bool = true,
         redactedKeys: Set<String> = ["authorization", "token", "password", "secret", "cookie", "set-cookie"],
         batchPolicy: BatchPolicy = BatchPolicy(),
         networkInspectorMaxEntries: Int = 200,
@@ -99,7 +118,9 @@ public struct LogStreamerConfig {
         self.baseURL = baseURL
         self.appId = appId
         self.environment = environment
+        self.enabledFeatures = enabledFeatures
         self.consentCopy = consentCopy
+        self.showsSessionOverlay = showsSessionOverlay
         self.redactedKeys = redactedKeys
         self.batchPolicy = batchPolicy
         self.networkInspectorMaxEntries = max(0, networkInspectorMaxEntries)

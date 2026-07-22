@@ -118,6 +118,35 @@ final class LogStreamerKitTests: XCTestCase {
     }
 
     @MainActor
+    func testLocalStopClearsPendingConsentSession() async {
+        LogStreamerRuntime.shared.resetForTesting()
+        LogStreamer.initialize(config: makeTestConfig())
+        await LogStreamer.applicationDidEnterBackground()
+        await LogStreamer.handlePush(userInfo: startPushPayload(sessionId: "sess_local_stop"))
+
+        await LogStreamer.stopSharingLogs()
+
+        let snapshot = await LogStreamer.debugSnapshot()
+        XCTAssertNil(snapshot.sessionId)
+        XCTAssertEqual(snapshot.state, "idle")
+        XCTAssertNil(snapshot.lastError)
+    }
+
+    @MainActor
+    func testLogSharingCanBeDisabledAtInitialization() async {
+        LogStreamerRuntime.shared.resetForTesting()
+        LogStreamer.initialize(
+            config: makeTestConfig(enabledFeatures: [.networkInspector])
+        )
+        await LogStreamer.applicationDidEnterBackground()
+        await LogStreamer.handlePush(userInfo: startPushPayload(sessionId: "sess_disabled"))
+
+        let snapshot = await LogStreamer.debugSnapshot()
+        XCTAssertNil(snapshot.sessionId)
+        XCTAssertEqual(snapshot.state, "idle")
+    }
+
+    @MainActor
     func testNetworkInspectorCapturesInstrumentedRequest() async throws {
         LogStreamerRuntime.shared.resetForTesting()
         LogStreamer.initialize(config: makeTestConfig())
@@ -175,6 +204,31 @@ final class LogStreamerKitTests: XCTestCase {
     }
 
     @MainActor
+    func testNetworkInspectorCanBeDisabledAtInitialization() async throws {
+        LogStreamerRuntime.shared.resetForTesting()
+        LogStreamer.initialize(
+            config: makeTestConfig(enabledFeatures: [.logSharing])
+        )
+
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [StubInspectorURLProtocol.self]
+        let session = LogStreamer.makeInstrumentedSession(configuration: configuration)
+
+        let expectation = expectation(description: "request completes with inspector disabled")
+        let request = URLRequest(url: URL(string: "https://example.logstreamer.local/no-inspector")!)
+        session.dataTask(with: request) { _, _, _ in
+            expectation.fulfill()
+        }.resume()
+
+        await fulfillment(of: [expectation], timeout: 2.0)
+
+        let entries = await LogStreamer.networkEntrySummaries()
+        XCTAssertTrue(entries.isEmpty)
+        let settings = await LogStreamer.networkInspectorSettings()
+        XCTAssertEqual(settings.ignoredHosts, [])
+    }
+
+    @MainActor
     func testNetworkInspectorResetOnLaunchClearsPersistedEntries() {
         let store = NetworkInspectorStore()
         store.clearAllPersistentData()
@@ -216,12 +270,14 @@ final class LogStreamerKitTests: XCTestCase {
     }
 
     private func makeTestConfig(
+        enabledFeatures: LogStreamerFeatures = .all,
         networkInspectorSettings: LogStreamerNetworkInspectorSettings = LogStreamerNetworkInspectorSettings()
     ) -> LogStreamerConfig {
         LogStreamerConfig(
             baseURL: URL(string: "https://example.logstreamer.local")!,
             appId: "test-ios",
             environment: "test",
+            enabledFeatures: enabledFeatures,
             networkInspectorSettings: networkInspectorSettings,
             uploadSessionFactory: {
                 let configuration = URLSessionConfiguration.ephemeral

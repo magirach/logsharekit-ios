@@ -8,13 +8,16 @@ final class LogStreamerRuntime {
     static let shared = LogStreamerRuntime()
 
     private var config: LogStreamerConfig?
+    private var enabledFeatures: LogStreamerFeatures = .all
     private let store = SessionStore()
     private var uploadClient: UploadClient?
     private var redactionEngine: RedactionEngine?
     private let consentManager = ConsentManager()
     private let buffer = BatchBuffer()
     private let networkInspectorStore = NetworkInspectorStore()
+    private let sessionOverlayManager = LogStreamerSessionOverlayManager.shared
     private var currentSession: PersistedSession?
+    private var uploadedEventCount = 0
     private var isForeground = true
     private var flushTask: Task<Void, Never>?
     private var lastError: String?
@@ -28,21 +31,31 @@ final class LogStreamerRuntime {
     /// - Parameter config: The host application configuration used to build runtime collaborators.
     func initialize(config: LogStreamerConfig) {
         self.config = config
+        self.enabledFeatures = config.enabledFeatures
         self.isForeground = Self.applicationIsForeground
-        self.uploadClient = UploadClient(config: config)
-        self.redactionEngine = RedactionEngine(redactedKeys: config.redactedKeys)
-        self.networkInspectorStore.configure(
-            maxEntries: config.networkInspectorMaxEntries,
-            defaultSettings: config.networkInspectorSettings
-        )
-        if currentSession == nil {
-            currentSession = store.load()
+        self.uploadClient = isLogSharingEnabled ? UploadClient(config: config) : nil
+        self.redactionEngine = shouldCaptureNetworkTraffic
+            ? RedactionEngine(redactedKeys: config.redactedKeys)
+            : nil
+        if isNetworkInspectorEnabled {
+            self.networkInspectorStore.configure(
+                maxEntries: config.networkInspectorMaxEntries,
+                defaultSettings: config.networkInspectorSettings
+            )
         }
+        self.sessionOverlayManager.setEnabled(isLogSharingEnabled && config.showsSessionOverlay)
+        if isLogSharingEnabled, currentSession == nil {
+            currentSession = store.load()
+        } else if !isLogSharingEnabled {
+            clearCurrentSession()
+        }
+        syncSessionOverlay()
     }
 
     /// Entry point for both direct async handling and `handleRemoteNotification`.
     /// - Parameter userInfo: The raw APNs `userInfo` dictionary delivered by the application.
     func handlePush(userInfo: [AnyHashable: Any]) async {
+        guard isLogSharingEnabled else { return }
         isForeground = Self.applicationIsForeground
         do {
             let payload = try PushPayloadParser.parse(userInfo: userInfo)
@@ -55,10 +68,12 @@ final class LogStreamerRuntime {
         } catch {
             lastError = "LS001 invalid push payload: \(error)"
         }
+        syncSessionOverlay()
     }
 
     /// Foreground-only capture resumes here after an app activate event.
     func applicationDidBecomeActive() async {
+        guard isLogSharingEnabled else { return }
         isForeground = true
         guard var session = currentSession else { return }
         if isExpired(session) {
@@ -69,29 +84,34 @@ final class LogStreamerRuntime {
             await resolvePendingConsentIfPossible()
             return
         }
-        if session.consentAccepted, session.state == .paused || session.state == .consentAccepted {
+        if session.consentAccepted && (session.state == .paused || session.state == .consentAccepted) {
             session.state = .active
             session.lastUpdatedAt = SharedDateFormatter.iso8601.string(from: Date())
             currentSession = session
             try? store.save(session)
             appendLifecycleEvent(message: "App became active")
         }
+        syncSessionOverlay()
     }
 
     /// Backgrounding pauses active capture and flushes what is already buffered.
     func applicationDidEnterBackground() async {
+        guard isLogSharingEnabled else { return }
         isForeground = false
         guard var session = currentSession, session.state == .active else { return }
         session.state = .paused
         session.lastUpdatedAt = SharedDateFormatter.iso8601.string(from: Date())
         currentSession = session
         try? store.save(session)
+        syncSessionOverlay()
         appendLifecycleEvent(message: "App entered background")
         await flushIfNeeded(force: true)
     }
 
     /// Best-effort shutdown flush before process exit.
     func applicationWillTerminate() async {
+        guard isLogSharingEnabled else { return }
+        syncSessionOverlay()
         appendLifecycleEvent(message: "App will terminate")
         await flushIfNeeded(force: true)
     }
@@ -103,6 +123,7 @@ final class LogStreamerRuntime {
     ///   - component: The logical component emitting the log.
     ///   - metadata: Additional string metadata to attach to the event.
     func recordAppLog(level: LogSeverity, message: String, component: String, metadata: [String: String]) async {
+        guard isLogSharingEnabled else { return }
         guard var session = currentSession, session.state == .active else { return }
         if isExpired(session) {
             await stopSessionIfMatches(sessionId: session.sessionId, reason: "expiry")
@@ -143,22 +164,24 @@ final class LogStreamerRuntime {
         let responseHeaders = response.map {
             redactionEngine?.redact(headers: $0.allHeaderFields.compactMapKeys()) ?? $0.allHeaderFields.compactMapKeys()
         } ?? [:]
-        networkInspectorStore.append(
-            LogStreamerNetworkEntry(
-                id: UUID(),
-                requestMethod: request.httpMethod ?? "GET",
-                url: request.url?.absoluteString ?? "",
-                startedAt: SharedDateFormatter.iso8601.string(from: startedAt),
-                finishedAt: SharedDateFormatter.iso8601.string(from: finishedAt),
-                durationMs: max(0, Int(finishedAt.timeIntervalSince(startedAt) * 1000)),
-                requestHeaders: requestHeaders,
-                requestBody: Self.makeDisplayString(from: request.httpBody),
-                responseStatusCode: response?.statusCode,
-                responseHeaders: responseHeaders,
-                responseBody: Self.makeDisplayString(from: responseBody),
-                errorDescription: error?.localizedDescription
+        if isNetworkInspectorEnabled {
+            networkInspectorStore.append(
+                LogStreamerNetworkEntry(
+                    id: UUID(),
+                    requestMethod: request.httpMethod ?? "GET",
+                    url: request.url?.absoluteString ?? "",
+                    startedAt: SharedDateFormatter.iso8601.string(from: startedAt),
+                    finishedAt: SharedDateFormatter.iso8601.string(from: finishedAt),
+                    durationMs: max(0, Int(finishedAt.timeIntervalSince(startedAt) * 1000)),
+                    requestHeaders: requestHeaders,
+                    requestBody: Self.makeDisplayString(from: request.httpBody),
+                    responseStatusCode: response?.statusCode,
+                    responseHeaders: responseHeaders,
+                    responseBody: Self.makeDisplayString(from: responseBody),
+                    errorDescription: error?.localizedDescription
+                )
             )
-        )
+        }
 
         guard let session = currentSession, session.state == .active else { return }
         let requestPayload = session.captureNetworkBodies ? redactionEngine?.redactPayload(Self.makePayload(from: request.httpBody)) : nil
@@ -242,6 +265,7 @@ final class LogStreamerRuntime {
             startedAt: SharedDateFormatter.iso8601.string(from: Date()),
             lastUpdatedAt: SharedDateFormatter.iso8601.string(from: Date())
         )
+        uploadedEventCount = 0
         currentSession = session
         try? store.save(session)
 
@@ -253,6 +277,18 @@ final class LogStreamerRuntime {
         await resolvePendingConsentIfPossible()
     }
 
+    /// Stops the current session in response to a local user action such as the floating sharing overlay.
+    func stopCurrentSessionFromUser() async {
+        guard isLogSharingEnabled else { return }
+        guard let session = currentSession else { return }
+        do {
+            try await uploadClient?.sendCancel(session: session)
+        } catch {
+            lastError = "LS007 cancel callback failed: \(error)"
+        }
+        await stopSessionIfMatches(sessionId: session.sessionId, reason: "user-stop")
+    }
+
     /// Performs the device-side stop sequence and discards any local state after a final flush.
     /// - Parameters:
     ///   - sessionId: The session identifier that must match the active local session.
@@ -260,19 +296,17 @@ final class LogStreamerRuntime {
     private func stopSessionIfMatches(sessionId: String, reason: String) async {
         guard let session = currentSession, session.sessionId == sessionId else { return }
         currentSession?.state = .stopping
+        syncSessionOverlay()
         appendLifecycleEvent(message: "Stopping session: \(reason)")
         await flushIfNeeded(force: true)
-        currentSession = nil
-        store.clear()
-        buffer.removeAll()
-        flushTask?.cancel()
-        flushTask = nil
+        clearCurrentSession()
     }
 
     /// Enqueues an event and schedules an immediate or delayed flush based on the configured batch policy.
     /// - Parameter event: The log event to append to the in-memory upload queue.
     private func enqueue(event: LogEvent) {
         buffer.append(event)
+        syncSessionOverlay()
         if let config, buffer.eventCount() >= config.batchPolicy.maxEvents || buffer.approximateSize() >= config.batchPolicy.maxApproximateBytes {
             flushTask?.cancel()
             flushTask = Task { await flushIfNeeded(force: true) }
@@ -296,7 +330,9 @@ final class LogStreamerRuntime {
         guard !batch.isEmpty else { return }
         do {
             _ = try await uploadClient.sendBatch(session: session, events: batch)
+            uploadedEventCount += batch.count
             buffer.removeFirst(batch.count)
+            syncSessionOverlay()
             if force, buffer.eventCount() > 0 {
                 await flushIfNeeded(force: true)
             }
@@ -324,6 +360,7 @@ final class LogStreamerRuntime {
             payload: nil
         )
         buffer.append(event)
+        syncSessionOverlay()
     }
 
     /// Uses the local start timestamp and stop policy instead of relying on server callbacks for expiry.
@@ -397,6 +434,7 @@ final class LogStreamerRuntime {
             )
             currentSession = activeSession
             try? store.save(activeSession)
+            syncSessionOverlay()
             appendLifecycleEvent(message: "Session started")
             return
         }
@@ -406,11 +444,7 @@ final class LogStreamerRuntime {
         } catch {
             lastError = "LS007 cancel callback failed: \(error)"
         }
-        currentSession = nil
-        store.clear()
-        buffer.removeAll()
-        flushTask?.cancel()
-        flushTask = nil
+        clearCurrentSession()
     }
 
     /// Resets singleton state for deterministic package tests.
@@ -419,45 +453,91 @@ final class LogStreamerRuntime {
         flushTask = nil
         currentSession = nil
         config = nil
+        enabledFeatures = .all
         uploadClient = nil
         redactionEngine = nil
+        uploadedEventCount = 0
         isForeground = true
         lastError = nil
         buffer.removeAll()
         networkInspectorStore.resetForTesting()
         store.clear()
+        sessionOverlayManager.sync(session: nil, uploadedEvents: 0, bufferedEvents: 0, isForeground: false)
     }
 
     func networkEntries() -> [LogStreamerNetworkEntry] {
-        networkInspectorStore.snapshot()
+        guard isNetworkInspectorEnabled else { return [] }
+        return networkInspectorStore.snapshot()
     }
 
     func networkEntrySummaries() -> [LogStreamerNetworkEntrySummary] {
-        networkInspectorStore.snapshotSummaries()
+        guard isNetworkInspectorEnabled else { return [] }
+        return networkInspectorStore.snapshotSummaries()
     }
 
     func networkEntry(id: UUID) -> LogStreamerNetworkEntry? {
-        networkInspectorStore.entry(id: id)
+        guard isNetworkInspectorEnabled else { return nil }
+        return networkInspectorStore.entry(id: id)
     }
 
     func clearNetworkEntries() {
+        guard isNetworkInspectorEnabled else { return }
         networkInspectorStore.clear()
     }
 
     func networkInspectorSettings() -> LogStreamerNetworkInspectorSettings {
-        networkInspectorStore.settingsSnapshot()
+        guard isNetworkInspectorEnabled else { return LogStreamerNetworkInspectorSettings() }
+        return networkInspectorStore.settingsSnapshot()
     }
 
     func updateNetworkInspectorSettings(_ settings: LogStreamerNetworkInspectorSettings) {
+        guard isNetworkInspectorEnabled else { return }
         networkInspectorStore.updateSettings(settings)
     }
 
     func exportNetworkEntry(id: UUID) -> URL? {
-        networkInspectorStore.exportEntry(id: id)
+        guard isNetworkInspectorEnabled else { return nil }
+        return networkInspectorStore.exportEntry(id: id)
     }
 
     func exportNetworkSession() -> URL? {
-        networkInspectorStore.exportSession()
+        guard isNetworkInspectorEnabled else { return nil }
+        return networkInspectorStore.exportSession()
+    }
+
+    func shouldInstrumentNetworkTraffic() -> Bool {
+        shouldCaptureNetworkTraffic
+    }
+
+    private func clearCurrentSession() {
+        currentSession = nil
+        uploadedEventCount = 0
+        store.clear()
+        buffer.removeAll()
+        flushTask?.cancel()
+        flushTask = nil
+        syncSessionOverlay()
+    }
+
+    func syncSessionOverlay() {
+        sessionOverlayManager.sync(
+            session: currentSession,
+            uploadedEvents: uploadedEventCount,
+            bufferedEvents: buffer.eventCount(),
+            isForeground: isForeground
+        )
+    }
+
+    private var isLogSharingEnabled: Bool {
+        enabledFeatures.contains(.logSharing)
+    }
+
+    private var isNetworkInspectorEnabled: Bool {
+        enabledFeatures.contains(.networkInspector)
+    }
+
+    private var shouldCaptureNetworkTraffic: Bool {
+        isLogSharingEnabled || isNetworkInspectorEnabled
     }
 
     private static var applicationIsForeground: Bool {
