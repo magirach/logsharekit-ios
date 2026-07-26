@@ -305,6 +305,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = App/PodsExample.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JYBAFA78GD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PodsExample-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = podsexample;
@@ -331,6 +332,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = App/PodsExample.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JYBAFA78GD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PodsExample-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = podsexample;

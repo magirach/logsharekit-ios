@@ -15,6 +15,7 @@ final class LogStreamerRuntime {
     private let consentManager = ConsentManager()
     private let buffer = BatchBuffer()
     private let networkInspectorStore = NetworkInspectorStore()
+    private let pushNotificationManager = PushNotificationManager.shared
     private let sessionOverlayManager = LogStreamerSessionOverlayManager.shared
     private var currentSession: PersistedSession?
     private var uploadedEventCount = 0
@@ -42,6 +43,9 @@ final class LogStreamerRuntime {
                 maxEntries: config.networkInspectorMaxEntries,
                 defaultSettings: config.networkInspectorSettings
             )
+        }
+        if isLogSharingEnabled {
+            pushNotificationManager.bootstrapIfNeeded(settings: config.notificationSettings)
         }
         self.sessionOverlayManager.setEnabled(isLogSharingEnabled && config.showsSessionOverlay)
         if isLogSharingEnabled, currentSession == nil {

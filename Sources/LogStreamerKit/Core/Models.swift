@@ -18,8 +18,6 @@ enum PushCommand: String, Codable {
 
 struct StopPolicy: Codable {
     let expiresAfterMinutes: Int
-    let maxEvents: Int?
-    let maxBytes: Int?
 }
 
 struct StartSessionPayload: Codable {

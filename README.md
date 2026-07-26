@@ -11,6 +11,11 @@ You can now choose which SDK features are initialized at startup:
 - `.networkInspector`
 - `.all`
 
+For notification delivery, the SDK can also optionally:
+
+- request visible-notification permission
+- register with APNs during initialization
+
 ## What is included
 
 - SPM package: [Package.swift](/Users/atiqaakif/Documents/logs_stream/ios/Package.swift)
@@ -75,7 +80,11 @@ let config = LogStreamerConfig(
     baseURL: URL(string: "https://example.com")!,
     appId: "consumer-ios",
     environment: "production",
-    enabledFeatures: [.logSharing]
+    enabledFeatures: [.logSharing],
+    notificationSettings: LogStreamerNotificationSettings(
+        registerForRemoteNotificationsOnInitialize: true,
+        requestAuthorizationOnInitialize: true
+    )
 )
 ```
 
@@ -102,7 +111,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        application.registerForRemoteNotifications()
         return true
     }
 
@@ -150,6 +158,16 @@ If you want a built-in in-app network viewer instead of a separate tool like Net
 When a `start_logging` push arrives while the app is backgrounded or relaunched in the background, LogStreamer now persists the pending session and defers the consent popup until the app becomes active.
 
 On iOS, accepted logging sessions now also show a small SDK-owned floating overlay while logs are actively being shared. Tapping it expands the card and exposes a stop action. Set `showsSessionOverlay: false` in `LogStreamerConfig` if you need to disable that UI.
+
+## Notification permissions
+
+If you want the iOS permission dialog for visible notifications, set `requestAuthorizationOnInitialize: true` in `notificationSettings`.
+
+Important:
+
+- Silent `content-available` pushes used for background log-session control do not require the permission dialog.
+- Visible alert notifications do require user authorization.
+- APNs delivery still requires a real device, valid signing, Push Notifications capability, and the correct `aps-environment`.
 
 ## Real APNs delivery requirements
 

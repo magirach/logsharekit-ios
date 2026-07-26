@@ -9,6 +9,10 @@ enum ExampleBootstrap {
             baseURL: baseURL,
             appId: "pods-example-ios",
             environment: "debug",
+            notificationSettings: LogStreamerNotificationSettings(
+                registerForRemoteNotificationsOnInitialize: true,
+                requestAuthorizationOnInitialize: true
+            ),
             consentCopy: ConsentCopy(
                 title: "Allow Example Logging?",
                 message: "This sample app uses a mock backend and will capture app and network logs while the session is active.",

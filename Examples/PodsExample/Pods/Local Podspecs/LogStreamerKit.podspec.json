@@ -1,19 +1,19 @@
 {
   "name": "LogStreamerKit",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "summary": "On-demand mobile log streaming library for iOS.",
   "description": "LogStreamerKit captures app logs and URLSession network logs, prompts for consent, and uploads batched events to a backend.",
-  "homepage": "https://example.com/logstreamerkit",
+  "homepage": "https://github.com/magirach/logsharekit",
   "license": {
     "type": "MIT",
     "file": "LICENSE"
   },
   "authors": {
-    "OpenAI Codex": "noreply@example.com"
+    "Moinuddin Girach": "moinuddingirach@gmail.com"
   },
   "source": {
-    "git": "https://example.com/logstreamerkit.git",
-    "tag": "0.1.0"
+    "git": "https://github.com/magirach/logsharekit",
+    "tag": "1.0.0"
   },
   "platforms": {
     "ios": "15.0"
@@ -22,7 +22,8 @@
   "source_files": "Sources/LogStreamerKit/**/*.swift",
   "frameworks": [
     "Foundation",
-    "UIKit"
+    "UIKit",
+    "UserNotifications"
   ],
   "swift_version": "5.10"
 }

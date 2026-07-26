@@ -62,11 +62,48 @@ public struct BatchPolicy {
 }
 
 /// Top-level SDK configuration supplied once during app startup.
+public struct LogStreamerNotificationAuthorizationOptions: OptionSet, Sendable {
+    public let rawValue: Int
+
+    public static let alert = LogStreamerNotificationAuthorizationOptions(rawValue: 1 << 0)
+    public static let badge = LogStreamerNotificationAuthorizationOptions(rawValue: 1 << 1)
+    public static let sound = LogStreamerNotificationAuthorizationOptions(rawValue: 1 << 2)
+    public static let all: LogStreamerNotificationAuthorizationOptions = [.alert, .badge, .sound]
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
+}
+
+/// Top-level SDK configuration supplied once during app startup.
+public struct LogStreamerNotificationSettings {
+    public var registerForRemoteNotificationsOnInitialize: Bool
+    public var requestAuthorizationOnInitialize: Bool
+    public var authorizationOptions: LogStreamerNotificationAuthorizationOptions
+
+    /// Controls whether the SDK should bootstrap APNs registration and alert authorization at startup.
+    /// - Parameters:
+    ///   - registerForRemoteNotificationsOnInitialize: Registers with APNs during `LogStreamer.initialize(config:)`.
+    ///   - requestAuthorizationOnInitialize: Requests user-facing notification permission before APNs registration.
+    ///   - authorizationOptions: The user-facing notification capabilities requested from the system prompt.
+    public init(
+        registerForRemoteNotificationsOnInitialize: Bool = true,
+        requestAuthorizationOnInitialize: Bool = false,
+        authorizationOptions: LogStreamerNotificationAuthorizationOptions = .all
+    ) {
+        self.registerForRemoteNotificationsOnInitialize = registerForRemoteNotificationsOnInitialize
+        self.requestAuthorizationOnInitialize = requestAuthorizationOnInitialize
+        self.authorizationOptions = authorizationOptions
+    }
+}
+
+/// Top-level SDK configuration supplied once during app startup.
 public struct LogStreamerConfig {
     public var baseURL: URL
     public var appId: String
     public var environment: String
     public var enabledFeatures: LogStreamerFeatures
+    public var notificationSettings: LogStreamerNotificationSettings
     public var consentCopy: ConsentCopy
     public var showsSessionOverlay: Bool
     public var redactedKeys: Set<String>
@@ -85,6 +122,7 @@ public struct LogStreamerConfig {
     ///   - appId: The application identifier sent with callbacks and uploads.
     ///   - environment: The logical app environment, such as debug or production.
     ///   - enabledFeatures: The SDK features that should be initialized for this app launch.
+    ///   - notificationSettings: Startup behavior for APNs registration and visible-notification permission.
     ///   - consentCopy: The user-facing copy used in the consent alert.
     ///   - showsSessionOverlay: When `true`, iOS hosts get a library-owned floating indicator while logs are actively being shared.
     ///   - redactedKeys: The case-insensitive keys that should be masked before upload.
@@ -101,6 +139,7 @@ public struct LogStreamerConfig {
         appId: String,
         environment: String,
         enabledFeatures: LogStreamerFeatures = .all,
+        notificationSettings: LogStreamerNotificationSettings = LogStreamerNotificationSettings(),
         consentCopy: ConsentCopy = ConsentCopy(),
         showsSessionOverlay: Bool = true,
         redactedKeys: Set<String> = ["authorization", "token", "password", "secret", "cookie", "set-cookie"],
@@ -119,6 +158,7 @@ public struct LogStreamerConfig {
         self.appId = appId
         self.environment = environment
         self.enabledFeatures = enabledFeatures
+        self.notificationSettings = notificationSettings
         self.consentCopy = consentCopy
         self.showsSessionOverlay = showsSessionOverlay
         self.redactedKeys = redactedKeys
